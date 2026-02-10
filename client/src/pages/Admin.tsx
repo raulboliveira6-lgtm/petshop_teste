@@ -11,7 +11,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { insertProductSchema } from "@shared/schema";
-import { useProducts, useCreateProduct, useDeleteProduct } from "@/hooks/use-products";
+import { useProducts, useCreateProduct, useDeleteProduct, useUpdateProduct } from "@/hooks/use-products";
 import { Plus, Trash2, Edit, Package, ShoppingCart, Calendar } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@shared/routes";
@@ -31,15 +31,15 @@ export default function AdminDashboard() {
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="flex justify-between items-center mb-8">
-        <h1 className="text-3xl font-display font-bold">Admin Dashboard</h1>
-        <Button variant="outline" onClick={() => setLocation("/")}>Exit Admin</Button>
+        <h1 className="text-3xl font-display font-bold">Painel Administrativo</h1>
+        <Button variant="outline" onClick={() => setLocation("/")}>Sair</Button>
       </div>
 
       <Tabs defaultValue="products" className="w-full">
         <TabsList className="grid w-full max-w-md grid-cols-3 mb-8">
-          <TabsTrigger value="products">Products</TabsTrigger>
-          <TabsTrigger value="orders">Orders</TabsTrigger>
-          <TabsTrigger value="appointments">Appointments</TabsTrigger>
+          <TabsTrigger value="products">Produtos</TabsTrigger>
+          <TabsTrigger value="orders">Pedidos</TabsTrigger>
+          <TabsTrigger value="appointments">Agendamentos</TabsTrigger>
         </TabsList>
         
         <TabsContent value="products">
@@ -62,14 +62,14 @@ function ProductManagement() {
   const { data: products, isLoading } = useProducts();
   const deleteMutation = useDeleteProduct();
 
-  if (isLoading) return <div>Loading...</div>;
+  if (isLoading) return <div>Carregando...</div>;
 
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
         <div>
-          <CardTitle>Products</CardTitle>
-          <CardDescription>Manage your inventory</CardDescription>
+          <CardTitle>Produtos</CardTitle>
+          <CardDescription>Gerencie seu inventário</CardDescription>
         </div>
         <AddProductDialog />
       </CardHeader>
@@ -77,11 +77,11 @@ function ProductManagement() {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Image</TableHead>
-              <TableHead>Name</TableHead>
-              <TableHead>Category</TableHead>
-              <TableHead>Price</TableHead>
-              <TableHead className="text-right">Actions</TableHead>
+              <TableHead>Imagem</TableHead>
+              <TableHead>Nome</TableHead>
+              <TableHead>Categoria</TableHead>
+              <TableHead>Preço</TableHead>
+              <TableHead className="text-right">Ações</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -92,12 +92,17 @@ function ProductManagement() {
                 </TableCell>
                 <TableCell className="font-medium">{product.name}</TableCell>
                 <TableCell>{product.category}</TableCell>
-                <TableCell>${Number(product.price).toFixed(2)}</TableCell>
-                <TableCell className="text-right">
+                <TableCell>R${Number(product.price).toFixed(2)}</TableCell>
+                <TableCell className="text-right flex justify-end gap-2">
+                  <EditProductDialog product={product} />
                   <Button 
                     variant="ghost" 
                     size="icon"
-                    onClick={() => deleteMutation.mutate(product.id)}
+                    onClick={() => {
+                      if (confirm("Tem certeza que deseja excluir este produto?")) {
+                        deleteMutation.mutate(product.id);
+                      }
+                    }}
                   >
                     <Trash2 className="w-4 h-4 text-destructive" />
                   </Button>
@@ -139,12 +144,12 @@ function AddProductDialog() {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button>
-          <Plus className="w-4 h-4 mr-2" /> Add Product
+          <Plus className="w-4 h-4 mr-2" /> Adicionar Produto
         </Button>
       </DialogTrigger>
       <DialogContent className="max-w-md max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>Add New Product</DialogTitle>
+          <DialogTitle>Adicionar Novo Produto</DialogTitle>
         </DialogHeader>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
@@ -153,7 +158,7 @@ function AddProductDialog() {
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Name</FormLabel>
+                  <FormLabel>Nome</FormLabel>
                   <FormControl>
                     <Input {...field} />
                   </FormControl>
@@ -166,7 +171,7 @@ function AddProductDialog() {
               name="description"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Description</FormLabel>
+                  <FormLabel>Descrição</FormLabel>
                   <FormControl>
                     <Input {...field} />
                   </FormControl>
@@ -179,7 +184,7 @@ function AddProductDialog() {
               name="category"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Category</FormLabel>
+                  <FormLabel>Categoria</FormLabel>
                   <FormControl>
                     <select 
                       className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background"
@@ -200,7 +205,7 @@ function AddProductDialog() {
               name="price"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Price</FormLabel>
+                  <FormLabel>Preço</FormLabel>
                   <FormControl>
                     <Input type="number" step="0.01" {...field} />
                   </FormControl>
@@ -213,7 +218,7 @@ function AddProductDialog() {
               name="imageUrl"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Image URL</FormLabel>
+                  <FormLabel>URL da Imagem</FormLabel>
                   <FormControl>
                     <Input {...field} placeholder="https://..." />
                   </FormControl>
@@ -222,7 +227,126 @@ function AddProductDialog() {
               )}
             />
             <Button type="submit" className="w-full" disabled={mutation.isPending}>
-              {mutation.isPending ? "Creating..." : "Create Product"}
+              {mutation.isPending ? "Criando..." : "Criar Produto"}
+            </Button>
+          </form>
+        </Form>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function EditProductDialog({ product }: { product: any }) {
+  const [open, setOpen] = useState(false);
+  const mutation = useUpdateProduct();
+  
+  const form = useForm({
+    resolver: zodResolver(insertProductSchema),
+    defaultValues: {
+      name: product.name,
+      description: product.description,
+      category: product.category,
+      price: product.price,
+      imageUrl: product.imageUrl,
+    },
+  });
+
+  const onSubmit = (data: any) => {
+    mutation.mutate({ id: product.id, product: data }, {
+      onSuccess: () => {
+        setOpen(false);
+      },
+    });
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild>
+        <Button variant="ghost" size="icon">
+          <Edit className="w-4 h-4" />
+        </Button>
+      </DialogTrigger>
+      <DialogContent className="max-w-md max-h-[90vh] overflow-y-auto">
+        <DialogHeader>
+          <DialogTitle>Editar Produto</DialogTitle>
+        </DialogHeader>
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+            <FormField
+              control={form.control}
+              name="name"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Nome</FormLabel>
+                  <FormControl>
+                    <Input {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="description"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Descrição</FormLabel>
+                  <FormControl>
+                    <Input {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="category"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Categoria</FormLabel>
+                  <FormControl>
+                    <select 
+                      className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background"
+                      {...field}
+                    >
+                      <option value="Ração">Ração</option>
+                      <option value="Brinquedos">Brinquedos</option>
+                      <option value="Higiene">Higiene</option>
+                      <option value="Acessórios">Acessórios</option>
+                    </select>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="price"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Preço</FormLabel>
+                  <FormControl>
+                    <Input type="number" step="0.01" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="imageUrl"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>URL da Imagem</FormLabel>
+                  <FormControl>
+                    <Input {...field} placeholder="https://..." />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <Button type="submit" className="w-full" disabled={mutation.isPending}>
+              {mutation.isPending ? "Salvando..." : "Salvar Alterações"}
             </Button>
           </form>
         </Form>
@@ -241,12 +365,12 @@ function OrdersManagement() {
     }
   });
 
-  if (isLoading) return <div>Loading...</div>;
+  if (isLoading) return <div>Carregando...</div>;
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Orders</CardTitle>
+        <CardTitle>Pedidos</CardTitle>
       </CardHeader>
       <CardContent>
         <Table>
@@ -255,14 +379,14 @@ function OrdersManagement() {
               <TableHead>ID</TableHead>
               <TableHead>Total</TableHead>
               <TableHead>Status</TableHead>
-              <TableHead>Date</TableHead>
+              <TableHead>Data</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {orders?.map((order: any) => (
               <TableRow key={order.id}>
                 <TableCell>#{order.id}</TableCell>
-                <TableCell>${Number(order.total).toFixed(2)}</TableCell>
+                <TableCell>R${Number(order.total).toFixed(2)}</TableCell>
                 <TableCell className="capitalize">{order.status}</TableCell>
                 <TableCell>{new Date(order.createdAt).toLocaleDateString()}</TableCell>
               </TableRow>
@@ -284,22 +408,22 @@ function AppointmentsManagement() {
     }
   });
 
-  if (isLoading) return <div>Loading...</div>;
+  if (isLoading) return <div>Carregando...</div>;
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Appointments</CardTitle>
+        <CardTitle>Agendamentos</CardTitle>
       </CardHeader>
       <CardContent>
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Customer</TableHead>
+              <TableHead>Cliente</TableHead>
               <TableHead>Pet</TableHead>
-              <TableHead>Service</TableHead>
-              <TableHead>Date</TableHead>
-              <TableHead>Phone</TableHead>
+              <TableHead>Serviço</TableHead>
+              <TableHead>Data</TableHead>
+              <TableHead>Telefone</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>

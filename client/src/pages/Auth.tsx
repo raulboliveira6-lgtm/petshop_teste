@@ -13,12 +13,12 @@ import { useEffect } from "react";
 
 // Schemas
 const loginSchema = z.object({
-  username: z.string().min(1, "Username is required"),
-  password: z.string().min(1, "Password is required"),
+  username: z.string().min(1, "O usuário é obrigatório"),
+  password: z.string().min(1, "A senha é obrigatória"),
 });
 
 const registerSchema = insertUserSchema.extend({
-  password: z.string().min(6, "Password must be at least 6 characters"),
+  password: z.string().min(6, "A senha deve ter pelo menos 6 caracteres"),
 });
 
 export default function AuthPage() {
@@ -43,22 +43,22 @@ export default function AuthPage() {
     <div className="min-h-screen flex items-center justify-center bg-secondary/30 px-4 py-12">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-display font-bold text-primary mb-2">PetPals</h1>
-          <p className="text-muted-foreground">Welcome back to our community.</p>
+          <h1 className="text-3xl font-display font-bold text-primary mb-2">Orelha</h1>
+          <p className="text-muted-foreground">Bem-vindo à nossa comunidade pet.</p>
         </div>
 
         <Tabs defaultValue="login" className="w-full">
           <TabsList className="grid w-full grid-cols-2 mb-6 h-12">
-            <TabsTrigger value="login" className="text-md rounded-md">Login</TabsTrigger>
-            <TabsTrigger value="register" className="text-md rounded-md">Register</TabsTrigger>
+            <TabsTrigger value="login" className="text-md rounded-md">Entrar</TabsTrigger>
+            <TabsTrigger value="register" className="text-md rounded-md">Cadastrar</TabsTrigger>
           </TabsList>
           
           {/* Login Tab */}
           <TabsContent value="login">
             <Card className="border-none shadow-xl">
               <CardHeader>
-                <CardTitle>Login</CardTitle>
-                <CardDescription>Enter your credentials to access your account.</CardDescription>
+                <CardTitle>Entrar</CardTitle>
+                <CardDescription>Insira suas credenciais para acessar sua conta.</CardDescription>
               </CardHeader>
               <CardContent>
                 <Form {...loginForm}>
@@ -68,9 +68,9 @@ export default function AuthPage() {
                       name="username"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Username / Email</FormLabel>
+                          <FormLabel>Usuário / E-mail</FormLabel>
                           <FormControl>
-                            <Input placeholder="Enter username" {...field} />
+                            <Input placeholder="Seu usuário" {...field} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -81,7 +81,7 @@ export default function AuthPage() {
                       name="password"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Password</FormLabel>
+                          <FormLabel>Senha</FormLabel>
                           <FormControl>
                             <Input type="password" placeholder="••••••••" {...field} />
                           </FormControl>
@@ -94,7 +94,7 @@ export default function AuthPage() {
                       className="w-full mt-2" 
                       disabled={loginMutation.isPending}
                     >
-                      {loginMutation.isPending ? "Logging in..." : "Login"}
+                      {loginMutation.isPending ? "Entrando..." : "Entrar"}
                     </Button>
                   </form>
                 </Form>
@@ -106,8 +106,8 @@ export default function AuthPage() {
           <TabsContent value="register">
             <Card className="border-none shadow-xl">
               <CardHeader>
-                <CardTitle>Create Account</CardTitle>
-                <CardDescription>Join us to shop and book appointments.</CardDescription>
+                <CardTitle>Criar Conta</CardTitle>
+                <CardDescription>Junte-se a nós para comprar e agendar serviços.</CardDescription>
               </CardHeader>
               <CardContent>
                 <Form {...registerForm}>
@@ -117,9 +117,9 @@ export default function AuthPage() {
                       name="name"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Full Name</FormLabel>
+                          <FormLabel>Nome Completo</FormLabel>
                           <FormControl>
-                            <Input placeholder="John Doe" {...field} />
+                            <Input placeholder="Seu Nome" {...field} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -130,9 +130,9 @@ export default function AuthPage() {
                       name="username"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Username / Email</FormLabel>
+                          <FormLabel>Usuário / E-mail</FormLabel>
                           <FormControl>
-                            <Input placeholder="john@example.com" {...field} />
+                            <Input placeholder="seu@email.com" {...field} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -143,7 +143,7 @@ export default function AuthPage() {
                       name="password"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Password</FormLabel>
+                          <FormLabel>Senha</FormLabel>
                           <FormControl>
                             <Input type="password" placeholder="••••••••" {...field} />
                           </FormControl>
@@ -156,7 +156,7 @@ export default function AuthPage() {
                       className="w-full mt-2"
                       disabled={registerMutation.isPending}
                     >
-                      {registerMutation.isPending ? "Creating account..." : "Register"}
+                      {registerMutation.isPending ? "Criando conta..." : "Cadastrar"}
                     </Button>
                   </form>
                 </Form>

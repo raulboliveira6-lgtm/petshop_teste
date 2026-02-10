@@ -8,67 +8,74 @@
   --font-sans: 'Inter', sans-serif;
   --font-display: 'Outfit', sans-serif;
 
-  /* Light Theme - Clean, trustworthy, playful purple accents */
-  --background: 0 0% 100%;
-  --foreground: 224 71.4% 4.1%;
-  
+  /* Light Theme - Purpuro e Neutro */
+  --background: 270 20% 98%;
+  --foreground: 270 10% 10%;
+  --border: 270 10% 90%;
   --card: 0 0% 100%;
-  --card-foreground: 224 71.4% 4.1%;
-  
+  --card-foreground: 270 10% 10%;
+  --card-border: 270 10% 95%;
+  --sidebar: 270 20% 98%;
+  --sidebar-foreground: 270 10% 20%;
+  --sidebar-border: 270 10% 90%;
+  --sidebar-primary: 262 83% 58%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 262 83% 95%;
+  --sidebar-accent-foreground: 262 83% 58%;
+  --sidebar-ring: 262 83% 58%;
   --popover: 0 0% 100%;
-  --popover-foreground: 224 71.4% 4.1%;
-  
-  /* Primary Purple #7c3aed */
+  --popover-foreground: 270 10% 10%;
+  --popover-border: 270 10% 90%;
   --primary: 262 83% 58%;
-  --primary-foreground: 210 40% 98%;
-  
-  /* Secondary Soft Purple/Gray */
-  --secondary: 262 30% 96%;
-  --secondary-foreground: 262 83% 58%;
-  
-  --muted: 220 14.3% 95.9%;
-  --muted-foreground: 220 8.9% 46.1%;
-  
-  --accent: 262 30% 96%;
-  --accent-foreground: 262 83% 58%;
-  
-  --destructive: 0 84.2% 60.2%;
-  --destructive-foreground: 210 40% 98%;
-  
-  --border: 220 13% 91%;
-  --input: 220 13% 91%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 262 83% 96%;
+  --secondary-foreground: 262 83% 20%;
+  --muted: 270 10% 96%;
+  --muted-foreground: 270 10% 40%;
+  --accent: 262 83% 96%;
+  --accent-foreground: 262 83% 20%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --input: 270 10% 90%;
   --ring: 262 83% 58%;
+  --chart-1: 262 83% 58%;
+  --chart-2: 270 10% 40%;
+  --chart-3: 200 80% 50%;
+  --chart-4: 40 90% 50%;
+  --chart-5: 160 70% 40%;
   
   --radius: 1rem;
 }
 
 .dark {
-  --background: 224 71.4% 4.1%;
+  --background: 270 10% 5%;
   --foreground: 210 20% 98%;
-  
-  --card: 224 71.4% 4.1%;
+  --border: 270 10% 15%;
+  --card: 270 10% 8%;
   --card-foreground: 210 20% 98%;
-  
-  --popover: 224 71.4% 4.1%;
+  --card-border: 270 10% 12%;
+  --sidebar: 270 10% 5%;
+  --sidebar-foreground: 210 20% 98%;
+  --sidebar-border: 270 10% 15%;
+  --sidebar-primary: 263 70% 50%;
+  --sidebar-primary-foreground: 210 20% 98%;
+  --sidebar-accent: 270 10% 12%;
+  --sidebar-accent-foreground: 210 20% 98%;
+  --sidebar-ring: 263 70% 50%;
+  --popover: 270 10% 8%;
   --popover-foreground: 210 20% 98%;
-  
+  --popover-border: 270 10% 15%;
   --primary: 263 70% 50%;
   --primary-foreground: 210 20% 98%;
-  
-  --secondary: 215 27.9% 16.9%;
+  --secondary: 270 10% 12%;
   --secondary-foreground: 210 20% 98%;
-  
-  --muted: 215 27.9% 16.9%;
+  --muted: 270 10% 12%;
   --muted-foreground: 217.9 10.6% 64.9%;
-  
-  --accent: 215 27.9% 16.9%;
+  --accent: 270 10% 12%;
   --accent-foreground: 210 20% 98%;
-  
   --destructive: 0 62.8% 30.6%;
   --destructive-foreground: 210 20% 98%;
-  
-  --border: 215 27.9% 16.9%;
-  --input: 215 27.9% 16.9%;
+  --input: 270 10% 15%;
   --ring: 263 70% 50%;
 }
 
@@ -86,14 +93,13 @@
   }
 }
 
-/* Custom Utilities */
 @layer utilities {
   .text-balance {
     text-wrap: balance;
   }
   
   .glass-card {
-    @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-xl;
+    @apply bg-card/80 backdrop-blur-md border border-border/20 shadow-xl;
   }
   
   .hover-lift {

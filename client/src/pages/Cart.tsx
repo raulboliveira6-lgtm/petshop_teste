@@ -35,15 +35,15 @@ export default function Cart() {
     onSuccess: () => {
       clearCart();
       toast({ 
-        title: "Order Confirmed!", 
-        description: "Thank you for your purchase. We'll ship it soon!" 
+        title: "Pedido Confirmado!", 
+        description: "Obrigado pela sua compra. Enviaremos em breve!" 
       });
       setLocation("/");
     },
     onError: () => {
       toast({ 
-        title: "Checkout Error", 
-        description: "Something went wrong. Please try again.", 
+        title: "Erro no Checkout", 
+        description: "Algo deu errado. Por favor, tente novamente.", 
         variant: "destructive" 
       });
     }
@@ -55,10 +55,10 @@ export default function Cart() {
         <div className="w-24 h-24 bg-muted rounded-full flex items-center justify-center mx-auto mb-6">
           <ShoppingBag className="w-12 h-12 text-muted-foreground" />
         </div>
-        <h1 className="text-3xl font-display font-bold mb-4">Your cart is empty</h1>
-        <p className="text-muted-foreground mb-8">Looks like you haven't added any treats for your pet yet.</p>
+        <h1 className="text-3xl font-display font-bold mb-4">Seu carrinho está vazio</h1>
+        <p className="text-muted-foreground mb-8">Parece que você ainda não adicionou nenhum petisco para o seu pet.</p>
         <Link href="/products">
-          <Button size="lg" className="rounded-full">Start Shopping</Button>
+          <Button size="lg" className="rounded-full">Começar a Comprar</Button>
         </Link>
       </div>
     );
@@ -66,7 +66,7 @@ export default function Cart() {
 
   return (
     <div className="container mx-auto px-4 py-12">
-      <h1 className="text-3xl font-display font-bold mb-8">Shopping Cart</h1>
+      <h1 className="text-3xl font-display font-bold mb-8">Carrinho de Compras</h1>
       
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
         <div className="lg:col-span-2 space-y-6">
@@ -80,7 +80,7 @@ export default function Cart() {
                   <div>
                     <h3 className="font-bold text-lg mb-1">{item.name}</h3>
                     <p className="text-sm text-muted-foreground mb-2">{item.category}</p>
-                    <p className="font-semibold text-primary">${Number(item.price).toFixed(2)}</p>
+                    <p className="font-semibold text-primary">R${Number(item.price).toFixed(2)}</p>
                   </div>
                   
                   <div className="flex items-center gap-6">
@@ -123,21 +123,21 @@ export default function Cart() {
         <div className="lg:col-span-1">
           <Card className="sticky top-24 shadow-lg border-none bg-primary/5">
             <CardContent className="p-6">
-              <h3 className="font-bold text-xl mb-6">Order Summary</h3>
+              <h3 className="font-bold text-xl mb-6">Resumo do Pedido</h3>
               
               <div className="space-y-3 mb-6">
                 <div className="flex justify-between text-muted-foreground">
                   <span>Subtotal</span>
-                  <span>${total.toFixed(2)}</span>
+                  <span>R${total.toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between text-muted-foreground">
-                  <span>Shipping</span>
-                  <span>Free</span>
+                  <span>Entrega</span>
+                  <span>Grátis</span>
                 </div>
                 <Separator className="my-4" />
                 <div className="flex justify-between text-lg font-bold">
                   <span>Total</span>
-                  <span>${total.toFixed(2)}</span>
+                  <span>R${total.toFixed(2)}</span>
                 </div>
               </div>
 
@@ -147,16 +147,16 @@ export default function Cart() {
                   onClick={() => checkoutMutation.mutate()}
                   disabled={checkoutMutation.isPending}
                 >
-                  {checkoutMutation.isPending ? "Processing..." : (
+                  {checkoutMutation.isPending ? "Processando..." : (
                     <>
-                      Checkout <ArrowRight className="ml-2 w-5 h-5" />
+                      Finalizar Pedido <ArrowRight className="ml-2 w-5 h-5" />
                     </>
                   )}
                 </Button>
               ) : (
                 <Link href="/login">
                   <Button variant="outline" className="w-full py-6 rounded-xl">
-                    Log in to Checkout
+                    Entre para Finalizar
                   </Button>
                 </Link>
               )}

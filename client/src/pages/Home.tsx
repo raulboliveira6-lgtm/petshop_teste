@@ -16,8 +16,8 @@ export default function Home() {
               animate={{ opacity: 1, y: 0 }}
               className="text-5xl md:text-7xl font-display font-extrabold text-foreground mb-6 leading-tight"
             >
-              Because your pet <br/>
-              <span className="text-primary">deserves the best.</span>
+              Porque seu pet <br/>
+              <span className="text-primary">merece o melhor.</span>
             </motion.h1>
             <motion.p 
               initial={{ opacity: 0, y: 20 }}
@@ -25,7 +25,7 @@ export default function Home() {
               transition={{ delay: 0.1 }}
               className="text-xl text-muted-foreground mb-10 max-w-lg leading-relaxed"
             >
-              Premium food, toys, and grooming services for the furry members of your family.
+              Rações premium, brinquedos e serviços de banho e tosa para os membros peludos da sua família.
             </motion.p>
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
@@ -35,12 +35,12 @@ export default function Home() {
             >
               <Link href="/products">
                 <Button size="lg" className="rounded-full text-lg px-8 py-6 shadow-lg shadow-primary/25 hover:shadow-xl hover:-translate-y-1 transition-all">
-                  Shop Products
+                  Ver Produtos
                 </Button>
               </Link>
               <Link href="/services">
                 <Button variant="outline" size="lg" className="rounded-full text-lg px-8 py-6 bg-white/50 backdrop-blur hover:bg-white hover:-translate-y-1 transition-all">
-                  Book Service
+                  Agendar Serviço
                 </Button>
               </Link>
             </motion.div>
@@ -65,9 +65,9 @@ export default function Home() {
       <section className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {[
-            { icon: Clock, title: "Fast Delivery", desc: "Same day delivery for local orders placed before 2PM." },
-            { icon: Shield, title: "Premium Quality", desc: "We stock only the healthiest, top-rated products." },
-            { icon: Star, title: "Expert Care", desc: "Our grooming specialists treat your pet like royalty." },
+            { icon: Clock, title: "Entrega Rápida", desc: "Entrega no mesmo dia para pedidos locais feitos até as 14h." },
+            { icon: Shield, title: "Qualidade Premium", desc: "Trabalhamos apenas com os produtos mais saudáveis e bem avaliados." },
+            { icon: Star, title: "Cuidado Especialista", desc: "Nossos especialistas em estética tratam seu pet como realeza." },
           ].map((item, i) => (
             <motion.div 
               key={i}
@@ -94,20 +94,20 @@ export default function Home() {
       <section className="container mx-auto px-4">
         <div className="flex justify-between items-end mb-12">
           <div>
-            <h2 className="text-4xl font-display font-bold mb-4">Shop by Category</h2>
-            <p className="text-muted-foreground text-lg">Everything you need for a happy pet.</p>
+            <h2 className="text-4xl font-display font-bold mb-4">Compre por Categoria</h2>
+            <p className="text-muted-foreground text-lg">Tudo o que você precisa para um pet feliz.</p>
           </div>
           <Link href="/products" className="hidden md:flex items-center text-primary font-medium hover:underline">
-            View all <ArrowRight className="w-4 h-4 ml-1" />
+            Ver tudo <ArrowRight className="w-4 h-4 ml-1" />
           </Link>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {[
-            { name: "Food", img: "https://images.unsplash.com/photo-1589924691195-41432c84c161?w=400", link: "/products?category=Ração" },
-            { name: "Toys", img: "https://images.unsplash.com/photo-1576201836106-db1758fd1c97?w=400", link: "/products?category=Brinquedos" },
-            { name: "Accessories", img: "https://images.unsplash.com/photo-1517423568366-0283b59fad99?w=400", link: "/products?category=Acessórios" },
-            { name: "Hygiene", img: "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=400", link: "/products?category=Higiene" },
+            { name: "Ração", img: "https://images.unsplash.com/photo-1589924691195-41432c84c161?w=400", link: "/products?category=Ração" },
+            { name: "Brinquedos", img: "https://images.unsplash.com/photo-1576201836106-db1758fd1c97?w=400", link: "/products?category=Brinquedos" },
+            { name: "Acessórios", img: "https://images.unsplash.com/photo-1517423568366-0283b59fad99?w=400", link: "/products?category=Acessórios" },
+            { name: "Higiene", img: "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=400", link: "/products?category=Higiene" },
           ].map((cat, i) => (
             <Link key={i} href={cat.link}>
               <motion.div 

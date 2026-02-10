@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { ShoppingCart, Menu, PawPrint, User, LogOut, Package, Scissors, Phone } from "lucide-react";
+import { ShoppingCart, Menu, PawPrint, User, LogOut, Package, Scissors, Phone, Moon, Sun } from "lucide-react";
 import { useCart } from "@/hooks/use-cart";
 import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
@@ -11,33 +11,45 @@ import {
   DropdownMenuTrigger, 
   DropdownMenuSeparator 
 } from "@/components/ui/dropdown-menu";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [theme, setTheme] = useState<"light" | "dark">(
+    () => (localStorage.getItem("theme") as "light" | "dark") || "light"
+  );
   const [location] = useLocation();
   const { itemCount } = useCart();
   const { user, logoutMutation } = useAuth();
 
+  useEffect(() => {
+    const root = window.document.documentElement;
+    root.classList.remove("light", "dark");
+    root.classList.add(theme);
+    localStorage.setItem("theme", theme);
+  }, [theme]);
+
+  const toggleTheme = () => setTheme(theme === "light" ? "dark" : "light");
+
   const isActive = (path: string) => location === path;
 
   const navItems = [
-    { label: "Home", path: "/", icon: PawPrint },
-    { label: "Products", path: "/products", icon: Package },
-    { label: "Services", path: "/services", icon: Scissors },
-    { label: "Contact", path: "/contact", icon: Phone },
+    { label: "Início", path: "/", icon: PawPrint },
+    { label: "Produtos", path: "/products", icon: Package },
+    { label: "Serviços", path: "/services", icon: Scissors },
+    { label: "Contato", path: "/contact", icon: Phone },
   ];
 
   return (
     <div className="min-h-screen flex flex-col bg-background font-sans">
-      <header className="sticky top-0 z-50 w-full border-b bg-white/80 backdrop-blur-md">
+      <header className="sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur-md">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2">
             <div className="bg-primary/10 p-2 rounded-lg">
               <PawPrint className="w-6 h-6 text-primary" />
             </div>
-            <span className="font-display font-bold text-xl tracking-tight text-primary">PetPals</span>
+            <span className="font-display font-bold text-xl tracking-tight text-primary">Orelha</span>
           </Link>
 
           {/* Desktop Nav */}
@@ -56,7 +68,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </nav>
 
           {/* Actions */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2">
+            <Button variant="ghost" size="icon" onClick={toggleTheme}>
+              {theme === "light" ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
+            </Button>
+
             <Link href="/cart">
               <Button variant="ghost" size="icon" className="relative">
                 <ShoppingCart className="w-5 h-5" />
@@ -85,12 +101,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   <DropdownMenuSeparator />
                   {user.role === 'admin' && (
                     <DropdownMenuItem asChild>
-                      <Link href="/admin">Admin Dashboard</Link>
+                      <Link href="/admin">Painel Administrativo</Link>
                     </DropdownMenuItem>
                   )}
                   <DropdownMenuItem onClick={() => logoutMutation.mutate()} className="text-destructive">
                     <LogOut className="mr-2 h-4 w-4" />
-                    <span>Log out</span>
+                    <span>Sair</span>
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -98,7 +114,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <div className="hidden md:block">
                 <Link href="/login">
                   <Button variant="default" size="sm" className="rounded-full px-6">
-                    Login
+                    Entrar
                   </Button>
                 </Link>
               </div>
@@ -126,7 +142,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   ))}
                   {!user && (
                     <Link href="/login" onClick={() => setIsMobileMenuOpen(false)}>
-                      <Button className="w-full mt-4">Login / Register</Button>
+                      <Button className="w-full mt-4">Entrar / Cadastrar</Button>
                     </Link>
                   )}
                 </div>
@@ -145,42 +161,42 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <div className="space-y-4">
             <div className="flex items-center gap-2">
               <PawPrint className="w-6 h-6 text-primary" />
-              <span className="font-display font-bold text-xl">PetPals</span>
+              <span className="font-display font-bold text-xl">Orelha</span>
             </div>
             <p className="text-muted-foreground text-sm leading-relaxed">
-              Providing the best care, products, and love for your furry friends since 2024.
+              Cuidando com amor e dedicação do seu melhor amigo desde 2024.
             </p>
           </div>
           
           <div>
-            <h4 className="font-semibold mb-4">Shop</h4>
+            <h4 className="font-semibold mb-4">Loja</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><Link href="/products?category=Ração">Food</Link></li>
-              <li><Link href="/products?category=Brinquedos">Toys</Link></li>
-              <li><Link href="/products?category=Acessórios">Accessories</Link></li>
+              <li><Link href="/products?category=Ração">Ração</Link></li>
+              <li><Link href="/products?category=Brinquedos">Brinquedos</Link></li>
+              <li><Link href="/products?category=Acessórios">Acessórios</Link></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="font-semibold mb-4">Services</h4>
+            <h4 className="font-semibold mb-4">Serviços</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><Link href="/services">Grooming</Link></li>
-              <li><Link href="/services">Veterinary</Link></li>
-              <li><Link href="/services">Training</Link></li>
+              <li><Link href="/services">Banho e Tosa</Link></li>
+              <li><Link href="/services">Veterinário</Link></li>
+              <li><Link href="/services">Treinamento</Link></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="font-semibold mb-4">Contact</h4>
+            <h4 className="font-semibold mb-4">Contato</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li>123 Pet Lane, Paws City</li>
-              <li>(555) 123-4567</li>
-              <li>hello@petpals.com</li>
+              <li>Rua dos Pets, 123</li>
+              <li>(11) 99999-9999</li>
+              <li>contato@orelha.com.br</li>
             </ul>
           </div>
         </div>
         <div className="container mx-auto px-4 mt-12 pt-8 border-t text-center text-sm text-muted-foreground">
-          © 2024 PetPals. All rights reserved.
+          © 2024 Orelha. Todos os direitos reservados.
         </div>
       </footer>
     </div>

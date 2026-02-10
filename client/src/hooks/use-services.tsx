@@ -26,10 +26,10 @@ export function useCreateAppointment() {
       return api.appointments.create.responses[201].parse(await res.json());
     },
     onSuccess: () => {
-      toast({ title: "Scheduled!", description: "Your appointment is confirmed." });
+      toast({ title: "Agendado!", description: "Seu agendamento foi confirmado." });
     },
     onError: () => {
-      toast({ title: "Error", description: "Could not schedule appointment.", variant: "destructive" });
+      toast({ title: "Erro", description: "Não foi possível realizar o agendamento.", variant: "destructive" });
     },
   });
 }

@@ -26,14 +26,14 @@ type FormValues = z.infer<typeof formSchema>;
 export default function Services() {
   const { data: services, isLoading } = useServices();
   
-  if (isLoading) return <div className="p-20 text-center">Loading services...</div>;
+  if (isLoading) return <div className="p-20 text-center">Carregando serviços...</div>;
 
   return (
     <div className="container mx-auto px-4 py-12">
       <div className="text-center max-w-2xl mx-auto mb-16">
-        <h1 className="text-5xl font-display font-bold mb-6">Pet Care Services</h1>
+        <h1 className="text-5xl font-display font-bold mb-6">Serviços de Cuidado Pet</h1>
         <p className="text-xl text-muted-foreground">
-          Professional grooming, veterinary care, and more. Treat your pet to a spa day or get them checked by our experts.
+          Estética profissional, cuidados veterinários e muito mais. Trate seu pet com um dia de spa ou faça um check-up com nossos especialistas.
         </p>
       </div>
 
@@ -58,7 +58,7 @@ export default function Services() {
                 <div className="flex justify-between items-start">
                   <h3 className="text-2xl font-bold font-display">{service.name}</h3>
                   <span className="bg-primary/10 text-primary font-bold px-3 py-1 rounded-full text-sm">
-                    ${Number(service.price).toFixed(2)}
+                    R${Number(service.price).toFixed(2)}
                   </span>
                 </div>
               </CardHeader>
@@ -104,13 +104,13 @@ function BookingDialog({ serviceName }: { serviceName: string }) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button className="w-full rounded-xl py-6 text-lg">Book Now</Button>
+        <Button className="w-full rounded-xl py-6 text-lg">Agendar Agora</Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
-          <DialogTitle>Book {serviceName}</DialogTitle>
+          <DialogTitle>Agendar {serviceName}</DialogTitle>
           <DialogDescription>
-            Fill out the form below to request an appointment. We'll confirm via phone.
+            Preencha o formulário abaixo para solicitar um agendamento. Confirmaremos por telefone.
           </DialogDescription>
         </DialogHeader>
 
@@ -121,9 +121,9 @@ function BookingDialog({ serviceName }: { serviceName: string }) {
               name="customerName"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Your Name</FormLabel>
+                  <FormLabel>Seu Nome</FormLabel>
                   <FormControl>
-                    <Input placeholder="John Doe" {...field} />
+                    <Input placeholder="Seu Nome" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -135,9 +135,9 @@ function BookingDialog({ serviceName }: { serviceName: string }) {
               name="customerPhone"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Phone Number</FormLabel>
+                  <FormLabel>Telefone</FormLabel>
                   <FormControl>
-                    <Input placeholder="(555) 123-4567" {...field} />
+                    <Input placeholder="(11) 99999-9999" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -149,9 +149,9 @@ function BookingDialog({ serviceName }: { serviceName: string }) {
               name="petName"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Pet's Name</FormLabel>
+                  <FormLabel>Nome do Pet</FormLabel>
                   <FormControl>
-                    <Input placeholder="Buddy" {...field} />
+                    <Input placeholder="Nome do seu Pet" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -163,7 +163,7 @@ function BookingDialog({ serviceName }: { serviceName: string }) {
               name="date"
               render={({ field }) => (
                 <FormItem className="flex flex-col">
-                  <FormLabel>Preferred Date</FormLabel>
+                  <FormLabel>Data Preferencial</FormLabel>
                   <Popover>
                     <PopoverTrigger asChild>
                       <FormControl>
@@ -177,7 +177,7 @@ function BookingDialog({ serviceName }: { serviceName: string }) {
                           {field.value ? (
                             format(field.value, "PPP")
                           ) : (
-                            <span>Pick a date</span>
+                            <span>Escolha uma data</span>
                           )}
                           <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
                         </Button>
@@ -201,7 +201,7 @@ function BookingDialog({ serviceName }: { serviceName: string }) {
             />
 
             <Button type="submit" className="w-full mt-4" disabled={mutation.isPending}>
-              {mutation.isPending ? "Booking..." : "Confirm Booking"}
+              {mutation.isPending ? "Agendando..." : "Confirmar Agendamento"}
             </Button>
           </form>
         </Form>

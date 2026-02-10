@@ -30,20 +30,20 @@ export const services = pgTable("services", {
 
 export const appointments = pgTable("appointments", {
   id: serial("id").primaryKey(),
-  userId: integer("user_id"), // Can be null for guest? adhering to reqs, let's assume form input
+  userId: integer("user_id"), 
   customerName: text("customer_name").notNull(),
   customerPhone: text("customer_phone").notNull(),
   petName: text("pet_name").notNull(),
   serviceName: text("service_name").notNull(),
   date: timestamp("date").notNull(),
-  status: text("status").default("pending").notNull(), // pending, confirmed, completed
+  status: text("status").default("pending").notNull(), 
 });
 
 export const orders = pgTable("orders", {
   id: serial("id").primaryKey(),
-  userId: integer("user_id"), // Optional if guest checkout allowed, but req implies logged in
+  userId: integer("user_id"),
   total: decimal("total", { precision: 10, scale: 2 }).notNull(),
-  items: jsonb("items").notNull(), // Store cart items as JSON
+  items: jsonb("items").notNull(), 
   status: text("status").default("pending").notNull(),
   createdAt: timestamp("created_at").defaultNow(),
 });

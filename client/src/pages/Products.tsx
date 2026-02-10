@@ -14,10 +14,10 @@ export default function Products() {
 
   const { data: products, isLoading } = useProducts(activeCategory);
 
-  const categories = ["All", "Ração", "Brinquedos", "Higiene", "Acessórios"];
+  const categories = ["Todos", "Ração", "Brinquedos", "Higiene", "Acessórios"];
 
   const setCategory = (cat: string) => {
-    if (cat === "All") {
+    if (cat === "Todos") {
       setLocation("/products");
     } else {
       setLocation(`/products?category=${cat}`);
@@ -28,8 +28,8 @@ export default function Products() {
     <div className="container mx-auto px-4 py-12">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-6">
         <div>
-          <h1 className="text-4xl font-display font-bold mb-2">Our Products</h1>
-          <p className="text-muted-foreground">Handpicked quality items for your beloved pets.</p>
+          <h1 className="text-4xl font-display font-bold mb-2">Nossos Produtos</h1>
+          <p className="text-muted-foreground">Itens de qualidade selecionados para seus animais de estimação.</p>
         </div>
       </div>
 
@@ -39,7 +39,7 @@ export default function Products() {
           <Button
             key={cat}
             variant={
-              (cat === "All" && !activeCategory) || cat === activeCategory
+              (cat === "Todos" && !activeCategory) || cat === activeCategory
                 ? "default"
                 : "outline"
             }
@@ -65,9 +65,9 @@ export default function Products() {
         <>
           {products?.length === 0 ? (
             <div className="text-center py-20 bg-muted/30 rounded-3xl">
-              <h3 className="text-xl font-medium text-muted-foreground">No products found in this category.</h3>
-              <Button variant="link" onClick={() => setCategory("All")} className="mt-4">
-                View all products
+              <h3 className="text-xl font-medium text-muted-foreground">Nenhum produto encontrado nesta categoria.</h3>
+              <Button variant="link" onClick={() => setCategory("Todos")} className="mt-4">
+                Ver todos os produtos
               </Button>
             </div>
           ) : (

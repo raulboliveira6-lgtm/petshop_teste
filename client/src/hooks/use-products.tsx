@@ -38,10 +38,35 @@ export function useCreateProduct() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [api.products.list.path] });
-      toast({ title: "Success", description: "Product created successfully" });
+      toast({ title: "Sucesso", description: "Produto criado com sucesso" });
     },
     onError: () => {
-      toast({ title: "Error", description: "Failed to create product", variant: "destructive" });
+      toast({ title: "Erro", description: "Falha ao criar produto", variant: "destructive" });
+    },
+  });
+}
+
+export function useUpdateProduct() {
+  const queryClient = useQueryClient();
+  const { toast } = useToast();
+
+  return useMutation({
+    mutationFn: async ({ id, product }: { id: number; product: Partial<Product> }) => {
+      const url = buildUrl(api.products.update.path, { id });
+      const res = await fetch(url, {
+        method: api.products.update.method,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(product),
+      });
+      if (!res.ok) throw new Error("Failed to update product");
+      return api.products.update.responses[200].parse(await res.json());
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: [api.products.list.path] });
+      toast({ title: "Sucesso", description: "Produto atualizado com sucesso" });
+    },
+    onError: () => {
+      toast({ title: "Erro", description: "Falha ao atualizar produto", variant: "destructive" });
     },
   });
 }
@@ -58,10 +83,10 @@ export function useDeleteProduct() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [api.products.list.path] });
-      toast({ title: "Success", description: "Product deleted" });
+      toast({ title: "Sucesso", description: "Produto excluído" });
     },
     onError: () => {
-      toast({ title: "Error", description: "Failed to delete product", variant: "destructive" });
+      toast({ title: "Erro", description: "Falha ao excluir produto", variant: "destructive" });
     },
   });
 }
